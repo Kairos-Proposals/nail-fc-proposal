@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ネイルサロン開業支援FC サイト制作提案 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --navy: #0f1923;
+    --rose: #be4a6c;
+    --rose-light: #fdf2f5;
+    --rose-mid: #f5c6d3;
+    --champagne: #c8a96e;
+    --champagne-light: #fdf8f0;
+    --champagne-mid: #eddbb8;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', 'Noto Sans JP', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 64px 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,74,108,0.15) 0%, transparent 70%);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--champagne), var(--rose));
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: end;
+    padding-bottom: 64px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--champagne);
+    margin-bottom: 18px;
+    opacity: 0.8;
+  }
+
+  header h1 {
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  header h1 span { color: var(--champagne); }
+
+  .header-sub {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  .header-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 165px;
+  }
+
+  .hstat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: right;
+  }
+
+  .hstat-num {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--champagne);
+    line-height: 1;
+  }
+
+  .hstat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MAIN ── */
+  main { max-width: 960px; margin: 0 auto; padding: 56px 48px; display: flex; flex-direction: column; gap: 40px; }
+
+  .card { background: var(--white); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+
+  .card-head {
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-step {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rose);
+    background: var(--rose-light);
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--rose-mid);
+  }
+
+  .card-head h2 { font-size: 1rem; font-weight: 700; }
+  .card-body { padding: 32px; }
+
+  /* ── MOCKUP ── */
+  .mockup-wrap {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mockup-wrap::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,74,108,0.1) 0%, transparent 70%);
+  }
+
+  .mockup-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--champagne);
+    opacity: 0.6;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .mock-browser {
+    background: #f8f5f2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .mock-bar {
+    background: #e8e4e0;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .mock-dots { display: flex; gap: 5px; }
+  .mock-dots span { width: 9px; height: 9px; border-radius: 50%; }
+  .mock-dots span:nth-child(1) { background: #ff5f57; }
+  .mock-dots span:nth-child(2) { background: #febc2e; }
+  .mock-dots span:nth-child(3) { background: #28c840; }
+
+  .mock-url {
+    flex: 1;
+    background: #fff;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: rgba(0,0,0,0.35);
+    font-family: var(--mono);
+  }
+
+  /* MOCK SITE */
+  .mock-nav {
+    background: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .mock-logo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+
+  .mock-logo span { color: var(--rose); }
+
+  .mock-nav-links {
+    display: flex;
+    gap: 16px;
+    font-size: 10px;
+    color: rgba(0,0,0,0.45);
+  }
+
+  .mock-nav-cta {
+    background: var(--rose);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+
+  .mock-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e2d3d 50%, #2d1520 100%);
+    padding: 44px 28px 36px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .mock-hero::before {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,74,108,0.15) 0%, transparent 70%);
+  }
+
+  .mock-hero-eyebrow {
+    font-size: 8px;
+    color: var(--champagne);
+    letter-spacing: 0.2em;
+    font-family: var(--mono);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .mock-hero-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .mock-hero-title span { color: var(--champagne); }
+
+  .mock-hero-desc {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    max-width: 320px;
+  }
+
+  .mock-hero-ctas { display: flex; gap: 8px; }
+
+  .mock-cta-primary {
+    background: var(--rose);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 4px;
+  }
+
+  .mock-cta-outline {
+    border: 1px solid rgba(200,169,110,0.5);
+    color: var(--champagne);
+    font-size: 10px;
+    padding: 8px 16px;
+    border-radius: 4px;
+  }
+
+  .mock-hero-right {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 110px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mock-stat { text-align: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .mock-stat:last-child { border-bottom: none; }
+  .mock-stat-num { font-size: 16px; font-weight: 700; color: var(--champagne); font-family: var(--mono); }
+  .mock-stat-label { font-size: 8px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  .mock-targets {
+    background: #fff;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .mock-target-card {
+    background: var(--rose-light);
+    border: 1px solid var(--rose-mid);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .mock-target-icon { font-size: 16px; margin-bottom: 4px; display: block; }
+  .mock-target-label { font-size: 9px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .mock-target-desc { font-size: 8px; color: var(--muted); line-height: 1.4; }
+
+  .mock-note {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    position: relative;
+  }
+
+  /* ── DESIGN CONCEPT ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .concept-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .concept-card:hover { border-color: var(--rose-mid); transform: translateY(-2px); }
+  .concept-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+  .concept-card h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 6px; }
+  .concept-card p { font-size: 0.775rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── PHASE ── */
+  .phase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .phase-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+
+  .phase-head { padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
+  .phase-head.p1 { background: var(--navy); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .phase-head.p2 { background: #1a2f1e; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+  .phase-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; font-weight: 700; }
+  .p1 .phase-num { color: var(--champagne); }
+  .p2 .phase-num { color: #4ade80; }
+
+  .phase-price { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; }
+  .p1 .phase-price { color: var(--champagne); }
+  .p2 .phase-price { color: #4ade80; }
+
+  .phase-body { padding: 20px 22px; background: var(--white); }
+  .phase-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+  .phase-items { display: flex; flex-direction: column; gap: 6px; }
+
+  .phase-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; }
+
+  .phase-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pd-rose { background: var(--rose-light); color: var(--rose); border: 1px solid var(--rose-mid); }
+  .pd-green { background: var(--green-light); color: var(--green); border: 1px solid #bbf7d0; }
+
+  .phase-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+  /* ── PAGES ── */
+  .pages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+
+  .page-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .page-chip:hover { border-color: var(--rose-mid); background: var(--rose-light); }
+  .page-chip-n { font-family: var(--mono); font-size: 9px; color: var(--rose); margin-bottom: 4px; }
+  .page-chip-name { font-size: 11px; font-weight: 600; }
+
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .ftag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid #bbf7d0;
+  }
+
+  .ftag::before { content: '✓'; font-size: 10px; }
+
+  /* ── FLOW ── */
+  .flow-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .flow-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s;
+  }
+
+  .flow-card:hover { border-color: var(--rose-mid); }
+
+  .flow-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+  .flow-num {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #fff;
+  }
+
+  .flow-day {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 100px;
+  }
+
+  .flow-card h3 { font-size: 0.875rem; font-weight: 700; margin-bottom: 6px; }
+  .flow-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+
+  .checklist { display: flex; flex-direction: column; gap: 5px; }
+
+  .check-item { display: flex; align-items: center; gap: 7px; font-size: 0.775rem; }
+
+  .check-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--green);
+    flex-shrink: 0;
+    border: 1px solid #bbf7d0;
+  }
+
+  /* ── ESTIMATE ── */
+  .est-wrap { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+
+  .est-price-box {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    min-width: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .est-price-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--champagne), var(--rose));
+  }
+
+  .est-price-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; color: rgba(255,255,255,0.3); margin-bottom: 8px; position: relative; }
+  .est-price { font-family: var(--mono); font-size: 1.8rem; color: var(--champagne); letter-spacing: -0.03em; line-height: 1; position: relative; margin-bottom: 4px; }
+  .est-price-sub { font-size: 10px; color: rgba(255,255,255,0.3); position: relative; margin-bottom: 16px; }
+
+  .est-bd { display: flex; flex-direction: column; gap: 6px; position: relative; }
+
+  .est-bd-row {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .est-bd-label { color: rgba(255,255,255,0.35); font-family: var(--mono); }
+  .est-bd-val { color: var(--champagne); font-family: var(--mono); font-weight: 700; }
+
+  .est-right { display: flex; flex-direction: column; gap: 10px; }
+
+  .est-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+    gap: 16px;
+  }
+
+  .est-row-label { color: var(--muted); font-size: 0.8rem; }
+  .est-row-val { font-weight: 700; font-family: var(--mono); font-size: 0.85rem; }
+
+  .est-includes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  .inc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid #bbf7d0;
+  }
+
+  .inc-tag::before { content: '✓'; font-size: 9px; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(190,74,108,0.12) 0%, transparent 60%);
+  }
+
+  .closing h2 { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 10px; position: relative; }
+  .closing p { font-size: 0.875rem; color: rgba(255,255,255,0.4); margin-bottom: 24px; position: relative; line-height: 1.9; }
+  .closing-sig { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.15em; position: relative; }
+
+  footer { text-align: center; padding: 24px; font-size: 11px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.1em; border-top: 1px solid var(--border); }
+
+  @media (max-width: 768px) {
+    header { padding: 40px 24px 0; }
+    .header-inner { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .header-stats { flex-direction: row; }
+    .hstat { flex: 1; text-align: center; }
+    main { padding: 40px 24px; }
+    .concept-grid { grid-template-columns: 1fr; }
+    .phase-grid { grid-template-columns: 1fr; }
+    .pages-grid { grid-template-columns: repeat(2, 1fr); }
+    .mock-targets { grid-template-columns: 1fr; }
+    .mock-hero { grid-template-columns: 1fr; }
+    .mock-hero-right { display: none; }
+    .mock-nav-links { display: none; }
+    .flow-wrap { grid-template-columns: 1fr; }
+    .est-wrap { grid-template-columns: 1fr; }
+    .card-body { padding: 24px; }
+    .closing { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-eyebrow">KAIROS PROPOSAL · 2026.07 · @AKN 様</div>
+      <h1>ネイルサロン開業支援<br><span>フランチャイズサイト</span>制作提案書</h1>
+      <p class="header-sub">集客型開業支援サイト（Phase1）＋加盟店業務ポータル（Phase2）の2段構成でご提案します。</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-num">¥165,000</div>
+        <div class="hstat-label">Phase1 税込</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">3〜4weeks</div>
+        <div class="hstat-label">Phase1 制作期間</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">15pages〜</div>
+        <div class="hstat-label">Phase1 ページ数</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 DESIGN -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">01</span>
+      <h2>デザインイメージ</h2>
+    </div>
+    <div class="card-body">
+      <div class="mockup-wrap">
+        <div class="mockup-label">DESIGN CONCEPT · 競合と差別化する「洗練×信頼感」 ── ピンク一色に頼らないFCサイト</div>
+        <div class="mock-browser">
+          <div class="mock-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-url">nail-franchise.co.jp</div>
+          </div>
+          <div class="mock-nav">
+            <div class="mock-logo">Nail<span>FC</span></div>
+            <div class="mock-nav-links">
+              <span>開業支援</span><span>集客支援</span><span>費用・プラン</span><span>よくある質問</span>
+            </div>
+            <div class="mock-nav-cta">無料相談・資料請求</div>
+          </div>
+          <div class="mock-hero">
+            <div>
+              <div class="mock-hero-eyebrow">NAIL SALON FRANCHISE · 開業支援 / 集客支援 / 経営コンサル</div>
+              <div class="mock-hero-title">未経験でも、<br><span>プロの支援で</span>開業できる。</div>
+              <div class="mock-hero-desc">事業計画から資金調達、MEO・SNS集客まで。あなたのネイルサロン開業を、経営のプロが全力でサポートします。</div>
+              <div class="mock-hero-ctas">
+                <div class="mock-cta-primary">無料資料を請求する</div>
+                <div class="mock-cta-outline">説明会を予約する →</div>
+              </div>
+            </div>
+            <div class="mock-hero-right">
+              <div class="mock-stat">
+                <div class="mock-stat-num">XX店</div>
+                <div class="mock-stat-label">加盟実績</div>
+              </div>
+              <div class="mock-stat">
+                <div class="mock-stat-num">XX%</div>
+                <div class="mock-stat-label">黒字化率</div>
+              </div>
+              <div class="mock-stat">
+                <div class="mock-stat-num">XX名</div>
+                <div class="mock-stat-label">支援実績</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-targets">
+            <div class="mock-target-card">
+              <span class="mock-target-icon">💅</span>
+              <div class="mock-target-label">独立希望のネイリスト</div>
+              <div class="mock-target-desc">技術はある。経営を学びたい。</div>
+            </div>
+            <div class="mock-target-card">
+              <span class="mock-target-icon">🌱</span>
+              <div class="mock-target-label">未経験から始めたい方</div>
+              <div class="mock-target-desc">開業の不安を、プロが解消。</div>
+            </div>
+            <div class="mock-target-card">
+              <span class="mock-target-icon">📈</span>
+              <div class="mock-target-label">既存サロン経営者</div>
+              <div class="mock-target-desc">集客・売上改善をサポート。</div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-note">※ デザインイメージです。実際のデザインはワイヤーフレーム確認後に制作します</div>
+      </div>
+      <div class="concept-grid">
+        <div class="concept-card">
+          <span class="concept-icon">🎨</span>
+          <h4>ネイビー×シャンパンで差別化</h4>
+          <p>ピンク一色の競合FCサイトと差別化。深みのあるネイビーをベースに、シャンパンゴールドのアクセントで「高級感×信頼感」を演出します。</p>
+        </div>
+        <div class="concept-card">
+          <span class="concept-icon">👤</span>
+          <h4>属性別導線設計</h4>
+          <p>未経験者・経験者・既存経営者・法人と、ターゲット別に異なる訴求セクションを設け、それぞれの不安に寄り添いながら資料請求・相談予約へ誘導します。</p>
+        </div>
+        <div class="concept-card">
+          <span class="concept-icon">📱</span>
+          <h4>スマホ最優先設計</h4>
+          <p>流入の大半がスマートフォンの美容業界に合わせ、モバイルファーストで設計。タップしやすいCTA・読みやすい行間・問い合わせやすいフォームを徹底します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 PHASE -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">02</span>
+      <h2>フェーズ分割開発プラン</h2>
+    </div>
+    <div class="card-body">
+      <div class="phase-grid">
+        <div class="phase-card">
+          <div class="phase-head p1">
+            <span class="phase-num">PHASE 1 · 集客サイト</span>
+            <span class="phase-price">¥165,000</span>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">加盟希望者の獲得・資料請求・説明会予約</div>
+            <div class="phase-items">
+              <div class="phase-item"><span class="phase-dot pd-rose">✓</span>フランチャイズ本部サイト一式（15ページ〜）</div>
+              <div class="phase-item"><span class="phase-dot pd-rose">✓</span>資料請求・相談・説明会予約フォーム＋自動返信</div>
+              <div class="phase-item"><span class="phase-dot pd-rose">✓</span>LINE公式アカウント導線設置</div>
+              <div class="phase-item"><span class="phase-dot pd-rose">✓</span>GA4・GSC・GTM・広告コンバージョン計測</div>
+              <div class="phase-item"><span class="phase-dot pd-rose">✓</span>コラム・お知らせ更新用CMS</div>
+              <div class="phase-item"><span class="phase-dot pd-rose">✓</span>SEO基本対応・表示速度最適化・SSL</div>
+            </div>
+            <div class="phase-footer">🗓 ご契約後 約3〜4週間</div>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-head p2">
+            <span class="phase-num">PHASE 2 · 加盟店業務ポータル</span>
+            <span class="phase-price">¥330,000〜</span>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">本部・加盟店・開業希望者の3者管理システム</div>
+            <div class="phase-items">
+              <div class="phase-item"><span class="phase-dot pd-green">✓</span>加盟店アカウント発行・権限管理</div>
+              <div class="phase-item"><span class="phase-dot pd-green">✓</span>開業希望者の進捗・対応履歴管理</div>
+              <div class="phase-item"><span class="phase-dot pd-green">✓</span>本部・加盟店・希望者間のメッセージ機能</div>
+              <div class="phase-item"><span class="phase-dot pd-green">✓</span>マニュアル・動画・資料の加盟店配信</div>
+              <div class="phase-item"><span class="phase-dot pd-green">✓</span>本部ダッシュボード（加盟店横断管理）</div>
+              <div class="phase-item"><span class="phase-dot pd-green">✓</span>CRM・電子契約・LINE連携（拡張対応）</div>
+            </div>
+            <div class="phase-footer">🗓 Phase1完了後 要件定義・別途お見積もり</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 14px; background: var(--champagne-light); border: 1px solid var(--champagne-mid); border-radius: 10px; padding: 14px 18px; font-size: 0.825rem; color: #7a5c1e; line-height: 1.7;">
+        💡 <strong>なぜフェーズ分割か：</strong>Phase1（集客サイト）を先行公開し、加盟店募集を開始しながらPhase2（業務ポータル）を並行して要件定義・開発することで、スピードと品質を両立できます。
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 PAGES -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">03</span>
+      <h2>Phase1 ページ構成（15ページ〜）</h2>
+    </div>
+    <div class="card-body">
+      <div class="pages-grid">
+        <div class="page-chip"><div class="page-chip-n">P01</div><div class="page-chip-name">トップページ</div></div>
+        <div class="page-chip"><div class="page-chip-n">P02</div><div class="page-chip-name">事業・ブランド紹介</div></div>
+        <div class="page-chip"><div class="page-chip-n">P03</div><div class="page-chip-name">選ばれる理由</div></div>
+        <div class="page-chip"><div class="page-chip-n">P04</div><div class="page-chip-name">開業支援内容</div></div>
+        <div class="page-chip"><div class="page-chip-n">P05</div><div class="page-chip-name">集客支援内容</div></div>
+        <div class="page-chip"><div class="page-chip-n">P06</div><div class="page-chip-name">経営コンサルティング</div></div>
+        <div class="page-chip"><div class="page-chip-n">P07</div><div class="page-chip-name">資金調達支援</div></div>
+        <div class="page-chip"><div class="page-chip-n">P08</div><div class="page-chip-name">開業までの流れ</div></div>
+        <div class="page-chip"><div class="page-chip-n">P09</div><div class="page-chip-name">加盟プラン・費用</div></div>
+        <div class="page-chip"><div class="page-chip-n">P10</div><div class="page-chip-name">収益モデル</div></div>
+        <div class="page-chip"><div class="page-chip-n">P11</div><div class="page-chip-name">研修・サポート体制</div></div>
+        <div class="page-chip"><div class="page-chip-n">P12</div><div class="page-chip-name">よくある質問</div></div>
+        <div class="page-chip"><div class="page-chip-n">P13</div><div class="page-chip-name">加盟相談・資料請求</div></div>
+        <div class="page-chip"><div class="page-chip-n">P14</div><div class="page-chip-name">説明会予約</div></div>
+        <div class="page-chip"><div class="page-chip-n">P15</div><div class="page-chip-name">会社概要</div></div>
+        <div class="page-chip"><div class="page-chip-n">P16</div><div class="page-chip-name">プライバシーポリシー</div></div>
+      </div>
+      <div class="feature-tags">
+        <span class="ftag">資料請求フォーム</span>
+        <span class="ftag">説明会予約機能</span>
+        <span class="ftag">自動返信メール</span>
+        <span class="ftag">LINE導線</span>
+        <span class="ftag">GA4・GTM設定</span>
+        <span class="ftag">広告CV計測</span>
+        <span class="ftag">コラムCMS</span>
+        <span class="ftag">SEO基本対応</span>
+        <span class="ftag">スマホ最優先</span>
+        <span class="ftag">SSL・スパム対策</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 FLOW -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">04</span>
+      <h2>制作の進め方（Phase1）</h2>
+    </div>
+    <div class="card-body">
+      <div class="flow-wrap">
+        <div class="flow-card">
+          <div class="flow-top"><div class="flow-num">01</div><div class="flow-day">WEEK 1</div></div>
+          <h3>競合調査・構成設計・ワイヤー</h3>
+          <p>FC集客サイトの競合調査・SEOキーワード調査を実施し、ページ構成とワイヤーフレームをご提示します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>競合FC6〜10社の調査・分析</div>
+            <div class="check-item"><span class="check-dot">✓</span>SEOキーワード調査・構成設計</div>
+            <div class="check-item"><span class="check-dot">✓</span>ワイヤーフレーム提出・確認</div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-top"><div class="flow-num">02</div><div class="flow-day">WEEK 2</div></div>
+          <h3>Figmaデザイン制作・確認</h3>
+          <p>TOPページを先行提出し、方向性確認後に全ページへ展開。PC/SPデザインを仕上げます。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>TOPページ先行デザイン提出</div>
+            <div class="check-item"><span class="check-dot">✓</span>フィードバック反映（2〜3回）</div>
+            <div class="check-item"><span class="check-dot">✓</span>全ページPC/SPデザイン完成</div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-top"><div class="flow-num">03</div><div class="flow-day">WEEK 3</div></div>
+          <h3>実装・機能設定</h3>
+          <p>コーディング・フォーム・自動返信・LINE導線・計測タグ・CMS設定まで実装します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>全ページコーディング実装</div>
+            <div class="check-item"><span class="check-dot">✓</span>フォーム・自動返信・LINE設置</div>
+            <div class="check-item"><span class="check-dot">✓</span>GA4・GTM・広告CV計測設定</div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-top"><div class="flow-num">04</div><div class="flow-day">WEEK 4</div></div>
+          <h3>テスト・SEO設定・公開</h3>
+          <p>表示テスト・スピード最適化・SEO設定・検収後に公開。管理マニュアルも納品します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>全デバイス表示・動作テスト</div>
+            <div class="check-item"><span class="check-dot">✓</span>SEO・速度・セキュリティ設定</div>
+            <div class="check-item"><span class="check-dot">✓</span>公開・管理マニュアル納品</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 ESTIMATE -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">05</span>
+      <h2>お見積もり</h2>
+    </div>
+    <div class="card-body">
+      <div class="est-wrap">
+        <div class="est-price-box">
+          <div class="est-price-label">Phase1 集客サイト</div>
+          <div class="est-price">¥165,000</div>
+          <div class="est-price-sub">税込 / 全工程一式</div>
+          <div class="est-bd">
+            <div class="est-bd-row"><span class="est-bd-label">構成・ワイヤー・SEO調査</span><span class="est-bd-val">¥33,000〜</span></div>
+            <div class="est-bd-row"><span class="est-bd-label">デザイン制作（PC/SP）</span><span class="est-bd-val">¥66,000〜</span></div>
+            <div class="est-bd-row"><span class="est-bd-label">実装・機能・計測設定</span><span class="est-bd-val">¥66,000〜</span></div>
+            <div class="est-bd-row"><span class="est-bd-label">Phase2 ポータル</span><span class="est-bd-val">¥330,000〜</span></div>
+          </div>
+        </div>
+        <div class="est-right">
+          <div class="est-row"><span class="est-row-label">制作期間</span><span class="est-row-val">約3〜4週間</span></div>
+          <div class="est-row"><span class="est-row-label">修正回数</span><span class="est-row-val">2〜3回含む</span></div>
+          <div class="est-row"><span class="est-row-label">保守費用</span><span class="est-row-val">月額5,000〜15,000円</span></div>
+          <div class="est-row"><span class="est-row-label">追加ページ</span><span class="est-row-val">15,000〜30,000円/p</span></div>
+          <div class="est-row"><span class="est-row-label">公開後保証</span><span class="est-row-val">1ヶ月無償対応</span></div>
+          <div class="est-includes">
+            <span class="inc-tag">競合調査・SEO設計</span>
+            <span class="inc-tag">ワイヤーフレーム</span>
+            <span class="inc-tag">Figmaデザイン</span>
+            <span class="inc-tag">PC/SP実装</span>
+            <span class="inc-tag">フォーム・自動返信</span>
+            <span class="inc-tag">GA4・GTM・CV計測</span>
+            <span class="inc-tag">コラムCMS</span>
+            <span class="inc-tag">管理マニュアル</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <h2>Phase1で加盟店募集を開始しながら、<br>Phase2のポータル開発へ繋げます</h2>
+    <p>事業立ち上げから加盟店獲得、業務ポータル拡張まで、<br>長期的にご支援できる体制で臨みます。</p>
+    <div class="closing-sig">KAIROS · 渋谷 · CROWDWORKS</div>
+  </div>
+
+</main>
+
+<footer>KAIROS · WEB PRODUCTION TEAM · 2026</footer>
+
+</body>
+</html>
